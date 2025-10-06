@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Temperaturas Semanales</title>
+</head>
+<body>
+    <h1>Clima de la Semana en Manta </h1>
+
+    <script>
+        // Vector para los nombres de los días
+        let dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+        
+        // Vector vacío para guardar las temperaturas
+        let temperaturas = [];
+        
+        let suma = 0;
+
+        // --- 1. Pedir las temperaturas con un bucle PARA ---
+        // Este bucle se repite 7 veces (de i=0 a i=6)
+        for (let i = 0; i < 7; i++) {
+            // Pedimos la temperatura y la guardamos en una variable temporal
+            let temp = prompt("Ingresa la temperatura del día " + dias[i] + ":");
+            
+            // Convertimos el texto a número y lo guardamos en el vector
+            temperaturas.push(Number(temp));
+        }
+
+        // --- 2. Calcular la suma de las temperaturas ---
+        // Usamos otro bucle PARA recorrer el vector y sumar
+        for (let i = 0; i < 7; i++) {
+            suma = suma + temperaturas[i];
+        }
+
+        // Calculamos el promedio
+        let promedio = suma / 7;
+
+        // --- 3. Mostrar los resultados ---
+        // Escribimos el promedio en la página
+        document.write("<p>El promedio de la semana fue: " + promedio.toFixed(2) + "°C</p>");
+        document.write("<h3>Los días más calurosos fueron:</h3>");
+
+        // Usamos un último bucle PARA ver qué días superaron el promedio
+        for (let i = 0; i < 7; i++) {
+            // Si la temperatura del día es mayor al promedio...
+            if (temperaturas[i] > promedio) {
+                // ...lo escribimos en la página
+                document.write("<p>El " + dias[i] + " con " + temperaturas[i] + "°C</p>");
+            }
+        }
+    </script>
+
+</body>
+</html>

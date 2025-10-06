@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2: Promedio de Calificaciones</title>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ejercicio 2: Promedio de Calificaciones</h1>
+        <button onclick="calcular()">Ingresar notas y calcular</button>
+
+        <div id="resultado" class="resultado" style="display:none;">
+            <p><strong>Notas ingresadas:</strong></p>
+            <ul id="listaNotas"></ul>
+            <p><strong>Promedio general:</strong> <span id="promedio"></span></p>
+            <p><strong>Estudiantes aprobados:</strong> <span id="aprobados"></span></p>
+            <p><strong>Estudiantes reprobados:</strong> <span id="reprobados"></span></p>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            const notas = [];
+            let suma = 0;
+            let aprobados = 0;
+            let reprobados = 0;
+
+            // Ciclo FOR para ingresar las 12 notas
+            for (let i = 1; i <= 12; i++) {
+                let nota = parseFloat(prompt(`Ingrese la nota del estudiante ${i} (0 a 10):`));
+
+                // Validación
+                while (isNaN(nota) || nota < 0 || nota > 10) {
+                    nota = parseFloat(prompt(`❌ Nota inválida. Ingrese nuevamente la nota del estudiante ${i} (0 a 10):`));
+                }
+
+                notas.push(nota);
+                suma += nota;
+
+                if (nota >= 7) {
+                    aprobados++;
+                } else {
+                    reprobados++;
+                }
+            }
+
+            // Calcular promedio
+            const promedio = suma / notas.length;
+
+            // Mostrar resultados
+            const lista = document.getElementById("listaNotas");
+            lista.innerHTML = "";
+            for (let i = 0; i < notas.length; i++) {
+                const li = document.createElement("li");
+                li.textContent = `Estudiante ${i + 1}: ${notas[i]}`;
+                lista.appendChild(li);
+            }
+
+            document.getElementById("promedio").textContent = promedio.toFixed(2);
+            document.getElementById("aprobados").textContent = aprobados;
+            document.getElementById("reprobados").textContent = reprobados;
+            document.getElementById("resultado").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

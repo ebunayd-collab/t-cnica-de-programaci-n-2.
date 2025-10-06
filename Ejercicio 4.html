@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de Ventas - Boutique</title>
+</head>
+<body>
+    <h1>Análisis de Ventas de la Boutique de María </h1>
+    <p>
+        Este programa te ayudará a encontrar el día de mayor y menor venta durante los últimos 15 días.
+    </p>
+
+    <script>
+        // Vector (array) para guardar las 15 ventas
+        let ventas = [];
+        const totalDias = 15;
+
+        // --- 1. Ingresar las ventas diarias con un bucle PARA ---
+        for (let i = 0; i < totalDias; i++) {
+            // Pedimos el valor de la venta. (i + 1) es para mostrar "Día 1", "Día 2", etc.
+            let ventaDelDia = prompt("Ingresa la venta total del día " + (i + 1) + ":");
+            
+            // Guardamos la venta (convertida a número) en nuestro vector
+            ventas.push(Number(ventaDelDia));
+        }
+
+        // --- 2. Determinar la venta mayor y menor ---
+        // Para empezar, vamos a suponer que la venta del primer día (ventas[0])
+        // fue la mayor y la menor.
+        let ventaMayor = ventas[0];
+        let diaMayor = 1;
+        
+        let ventaMenor = ventas[0];
+        let diaMenor = 1;
+
+        // Ahora, recorremos el resto del vector para comparar.
+        // Empezamos en el segundo elemento (índice 1) porque el primero ya lo tenemos.
+        for (let i = 1; i < totalDias; i++) {
+            // Buscamos la venta MAYOR
+            if (ventas[i] > ventaMayor) {
+                // Si encontramos una venta más alta, guardamos su valor y el día.
+                ventaMayor = ventas[i];
+                diaMayor = i + 1;
+            }
+            
+            // Buscamos la venta MENOR
+            if (ventas[i] < ventaMenor) {
+                // Si encontramos una venta más baja, guardamos su valor y el día.
+                ventaMenor = ventas[i];
+                diaMenor = i + 1;
+            }
+        }
+
+        // --- 3. Mostrar los resultados ---
+        document.write("<h2>Resultados del Análisis de Ventas</h2>");
+        document.write("<p>📈 La <strong>venta mayor</strong> fue de <strong>$" + ventaMayor.toFixed(2) + "</strong> y ocurrió el <strong>día " + diaMayor + "</strong>.</p>");
+        document.write("<p>📉 La <strong>venta menor</strong> fue de <strong>$" + ventaMenor.toFixed(2) + "</strong> y ocurrió el <strong>día " + diaMenor + "</strong>.</p>");
+        document.write("<p>¡Ahora María puede planificar sus promociones y su stock!</p>");
+    </script>
+
+</body>
+</html>
